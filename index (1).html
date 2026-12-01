@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b13"><title>Krai | MarketPlace</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800&display=swap');
+:root{--bg:#090b13;--panel:#111827;--panel2:#182238;--line:#2b3852;--txt:#f4f6ff;--muted:#9ba9c2;--violet:#9c83ff;--cyan:#75e4db;--red:#ff6377}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#252b4b,transparent 45%),var(--bg);color:var(--txt);font:15px 'DM Sans',sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.container{width:min(1160px,92%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:#090b13ed;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff16}
+.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:18px}.logo{font:800 1.05rem Orbitron;letter-spacing:.5px}.logo span{color:var(--violet)}.links{display:flex;gap:20px;color:var(--muted);font-size:.88rem}.links a{color:inherit;text-decoration:none}.navright{display:flex;gap:8px;align-items:center}
+.btn{border:0;border-radius:11px;padding:11px 16px;background:linear-gradient(110deg,#8068f4,#ae91ff);color:white;font-weight:800}.btn.ghost{background:#202b42;border:1px solid #3a4966}.btn.red{background:#a9364d}.btn.sm{padding:7px 10px;font-size:.8rem}
+.hero{padding:26px 0 34px}.heroBox{height:310px;position:relative;overflow:hidden;border-radius:23px;border:1px solid #ffffff20;background:#141a2c}.heroBox img{width:100%;height:100%;object-fit:cover;opacity:.65}.heroBox:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#080b14 0%,#080b14d9 45%,transparent 100%)}.heroText{position:absolute;z-index:1;top:50%;left:5%;transform:translateY(-50%);max-width:570px}.eyebrow{color:var(--cyan);letter-spacing:2px;text-transform:uppercase;font-size:.7rem;font-weight:800}.hero h1{font:800 clamp(2rem,5vw,3.6rem)/1.13 Orbitron;margin:13px 0}.hero h1 span{color:var(--violet)}.hero p{color:#c0c9da;line-height:1.6;max-width:480px}
+.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:10px 0 20px;flex-wrap:wrap}.search{flex:1;min-width:210px;max-width:430px}.search input,.field input,.field select,.field textarea{width:100%;background:#0b1220;color:white;border:1px solid var(--line);border-radius:10px;padding:12px;outline:none}.tabs,.chips{display:flex;gap:8px;flex-wrap:wrap}.tab,.chip{border:1px solid var(--line);border-radius:30px;background:#141d2e;color:var(--muted);padding:9px 14px}.tab.active,.chip.active{background:#8c76f4;color:white;border-color:#8c76f4}
+.layout{display:grid;grid-template-columns:245px 1fr;gap:20px;align-items:start}.filters,.box{background:linear-gradient(145deg,#151e31,#101625);border:1px solid var(--line);border-radius:16px;padding:17px}.filters h3,.box h3{font:700 .92rem Orbitron;margin:0 0 15px}.field{margin:12px 0}.field label{display:block;font-size:.82rem;font-weight:700;margin-bottom:7px}.field input[type=checkbox]{width:auto}.checkline{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:.87rem;margin:9px 0}
+.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:linear-gradient(150deg,#192238,#101625);transition:.18s}.card:hover{transform:translateY(-3px);border-color:#907aff}.thumb{height:175px;position:relative;background:#202943}.thumb img{width:100%;height:100%;object-fit:cover}.pill{position:absolute;top:10px;left:10px;border-radius:30px;background:#090b13d9;border:1px solid #ffffff35;padding:6px 9px;font-size:.7rem}.cardBody{padding:14px}.cardBody h4{margin:4px 0 8px;font-size:.98rem}.meta{font-size:.78rem;color:var(--muted);line-height:1.6;min-height:40px}.price{color:var(--cyan);font-weight:800;font-size:1.05rem;margin:12px 0}.cardActions{display:flex;gap:7px}.cardActions button{flex:1}.empty{grid-column:1/-1;color:var(--muted);padding:35px;text-align:center;border:1px dashed var(--line);border-radius:15px}
+.section{padding:28px 0}.sectionTitle{font:700 1.25rem Orbitron;margin:0 0 7px}.muted{color:var(--muted);font-size:.87rem;line-height:1.6}
+.cartBar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding:15px;background:#151e31;border:1px solid var(--line);border-radius:14px}
+footer{border-top:1px solid #ffffff18;padding:25px 0;color:var(--muted);font-size:.82rem;margin-top:25px}
+.overlay{display:none;position:fixed;inset:0;background:#03050bdc;z-index:50;overflow:auto;padding:22px}.overlay.show{display:flex;align-items:flex-start;justify-content:center}.modal{width:min(700px,100%);background:#111827;border:1px solid #46516c;border-radius:18px;padding:20px;margin:auto;position:relative}.close{position:absolute;right:14px;top:12px;border:0;background:#27334a;color:white;border-radius:9px;padding:7px 11px}.detailGrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}.detailGrid img{width:100%;height:250px;object-fit:cover;border-radius:13px}.detailGrid p{color:var(--muted);line-height:1.65}.paymentOption{border:1px solid var(--line);border-radius:12px;margin:9px 0;overflow:hidden}.paymentOption button{width:100%;text-align:left;padding:13px;background:#182238;color:white;border:0;font-weight:700}.paymentBody{display:none;padding:13px;color:var(--muted);font-size:.86rem;line-height:1.6}.paymentOption.open .paymentBody{display:block}.qris{display:block;width:230px;max-width:100%;margin:10px auto;background:white;border-radius:8px}.admin{margin:30px 0;background:#17172a;border:1px solid #5a4a98;border-radius:17px;padding:19px}.adminHead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.adminForm{display:none;border-top:1px solid #ffffff20;margin-top:17px;padding-top:15px}.adminForm.open{display:block}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.adminList{display:grid;gap:8px;margin-top:15px}.adminRow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px;background:#0b1220;border:1px solid var(--line);border-radius:11px}.adminRow small{display:block;color:var(--muted);margin-top:3px}.rightActions{display:flex;gap:7px;flex-wrap:wrap}.note{background:#0d1423;border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--muted);font-size:.82rem;line-height:1.6}
+@media(max-width:900px){.products{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:210px 1fr}}
+@media(max-width:650px){.links{display:none}.layout{grid-template-columns:1fr}.filters{order:0}.products{grid-template-columns:repeat(2,minmax(0,1fr))}.thumb{height:145px}.detailGrid{grid-template-columns:1fr}.heroBox{height:350px}.heroText{right:5%}.grid2{grid-template-columns:1fr}}
+@media(max-width:430px){.products{grid-template-columns:1fr}.thumb{height:210px}.nav{height:62px}}
+</style></head>
+<body>
+<header><div class="container nav"><a class="logo">KRAI <span>| MARKETPLACE</span></a><nav class="links"><a href="#catalog">Beli Akun</a><a href="#catalog">Katalog</a><a href="#cara">Panduan</a><a href="#admin">Admin</a></nav><div class="navright"><button class="btn ghost sm" onclick="toggleCart()">Keranjang <b id="cartCount">0</b></button></div></div></header>
+<main class="container">
+<section class="hero"><div class="heroBox"><img src="assets/hero-banner.jpg" alt="Banner Krai anime" onerror="this.style.display='none'"><div class="heroText"><div class="eyebrow">Koleksi akun game pilihan</div><h1>LEVEL UP YOUR<br><span>ADVENTURE.</span></h1><p>Marketplace akun game dengan katalog yang bisa diatur. Pilih akun Mobile Legends atau Genshin Impact favoritmu.</p><a class="btn" href="#catalog" style="display:inline-block;text-decoration:none">Jelajahi katalog ↗</a></div></div></section>
+<section id="catalog">
+<div class="toolbar"><div><div class="eyebrow">Store collection</div><h2 class="sectionTitle">Katalog Akun</h2></div><div class="search"><input id="search" placeholder="Cari nama akun / karakter..." oninput="renderProducts()"></div><div class="tabs"><button class="tab active" onclick="setGame('Semua',this)">Semua</button><button class="tab" onclick="setGame('Mobile Legends',this)">Mobile Legends</button><button class="tab" onclick="setGame('Genshin Impact',this)">Genshin Impact</button></div></div>
+<div class="layout">
+<aside class="filters"><h3>Filter Produk</h3><div class="field"><label>Urutkan harga</label><select id="sort" onchange="renderProducts()"><option value="default">Rekomendasi</option><option value="low">Termurah</option><option value="high">Termahal</option></select></div>
+<div class="field"><label>Status</label><label class="checkline"><input type="checkbox" id="availableOnly" onchange="renderProducts()"> Hanya tersedia</label></div>
+<div class="field"><label>Harga maksimal (Rp)</label><input id="maxPrice" type="number" placeholder="Contoh: 500000" oninput="renderProducts()"></div>
+<button class="btn ghost" style="width:100%" onclick="resetFilters()">Reset filter</button>
+<p class="muted" style="margin-top:15px">Kategori produk dibatasi untuk Mobile Legends dan Genshin Impact.</p></aside>
+<div><div class="products" id="products"></div><div class="cartBar"><div><b>Keranjang belanja</b><div class="muted" id="cartSummary">Belum ada produk dipilih</div></div><button class="btn" onclick="openCheckout()">Checkout ↗</button></div></div>
+</div></section>
+<section class="section" id="cara"><div class="eyebrow">Cara belanja</div><h2 class="sectionTitle">Pesan dengan mudah</h2><p class="muted">Pilih akun → masukkan keranjang → pilih metode pembayaran → kirim bukti pembayaran ke admin melalui WhatsApp.</p></section>
+<section class="admin" id="admin"><div class="adminHead"><div><div class="eyebrow">Store control panel</div><h2 class="sectionTitle">Kelola Katalog</h2><p class="muted">Atur produk, harga, detail akun, foto, status stok, dan informasi pembayaran.</p></div><button class="btn" onclick="document.getElementById('adminForm').classList.toggle('open')">Buka Panel Admin</button></div>
+<div class="adminForm" id="adminForm">
+<div class="note">PIN demo awal: <b>2468</b>. Ganti PIN di kode sebelum dipublikasikan. Versi ini menyimpan perubahan di browser perangkat admin saja. Untuk perubahan tampil di semua pengunjung, perlu database/backend dan login admin sungguhan.</div>
+<div class="field"><label>PIN Admin</label><input type="password" id="adminPin" placeholder="Masukkan PIN"><button class="btn ghost sm" style="margin-top:8px" onclick="unlockAdmin()">Masuk</button></div>
+<div id="adminTools" style="display:none">
+<h3 style="margin-top:20px">Tambah / Edit Akun</h3><input type="hidden" id="editId">
+<div class="grid2">
+<div class="field"><label>Game</label><select id="pGame"><option>Mobile Legends</option><option>Genshin Impact</option></select></div>
+<div class="field"><label>Nama / Judul akun</label><input id="pName" placeholder="Contoh: Starter Lauma, Citlali"></div>
+<div class="field"><label>Harga (angka)</label><input id="pPrice" type="number" min="0" placeholder="80000"></div>
+<div class="field"><label>Status</label><select id="pStatus"><option value="available">Tersedia</option><option value="sold">Terjual</option></select></div>
+<div class="field"><label>Server / Rank</label><input id="pServer" placeholder="Asia / Mythic"></div>
+<div class="field"><label>AR / Level</label><input id="pLevel" placeholder="AR 55 / Level 30"></div>
+<div class="field"><label>Karakter B5 / Skin</label><input id="pFeature" placeholder="Lauma, Citlali / 30 skin"></div>
+<div class="field"><label>Senjata B5 / Detail tambahan</label><input id="pExtra" placeholder="Senjata / emblem / dll"></div>
+<div class="field" style="grid-column:1/-1"><label>Deskripsi lengkap</label><textarea id="pDesc" rows="3" placeholder="Detail akun..."></textarea></div>
+<div class="field" style="grid-column:1/-1"><label>URL gambar / path gambar</label><input id="pImage" placeholder="assets/genshin-art.jpg"></div>
+</div><div class="rightActions"><button class="btn" onclick="saveProduct()">Simpan Produk</button><button class="btn ghost" onclick="clearEditor()">Bersihkan Form</button><button class="btn red" onclick="restoreDemo()">Pulihkan contoh</button></div>
+<h3 style="margin-top:22px">Daftar Produk</h3><div class="adminList" id="adminList"></div>
+<h3 style="margin-top:22px">Pengaturan Pembayaran</h3><div class="grid2">
+<div class="field"><label>Nomor WhatsApp admin (format internasional)</label><input id="settingWa" placeholder="628xxxxxxxxxx"></div>
+<div class="field"><label>Nama penerima pembayaran</label><input id="settingName" placeholder="Nama pemilik rekening"></div>
+<div class="field"><label>DANA</label><input id="settingDana" placeholder="Nomor DANA"></div>
+<div class="field"><label>OVO</label><input id="settingOvo" placeholder="Nomor OVO"></div>
+<div class="field"><label>GoPay</label><input id="settingGopay" placeholder="Nomor GoPay"></div>
+<div class="field"><label>Transfer Bank</label><input id="settingBank" placeholder="Bank - nomor rekening"></div>
+<div class="field" style="grid-column:1/-1"><label>Path / URL gambar QRIS</label><input id="settingQris" placeholder="assets/qris.jpg"></div>
+</div><button class="btn" onclick="saveSettings()">Simpan Pengaturan</button>
+</div></div></section>
+</main><footer><div class="container">© 2026 Krai | MarketPlace · Khusus Mobile Legends & Genshin Impact</div></footer>
+
+<div class="overlay" id="detailModal"><div class="modal"><button class="close" onclick="closeModal('detailModal')">✕</button><div id="detailContent"></div></div></div>
+<div class="overlay" id="checkoutModal"><div class="modal"><button class="close" onclick="closeModal('checkoutModal')">✕</button><div class="eyebrow">Order summary</div><h2 class="sectionTitle">Checkout Pesanan</h2><div id="checkoutItems" class="muted" style="margin:15px 0"></div><h3 id="checkoutTotal" style="color:var(--cyan)"></h3>
+<h3 style="margin-top:20px">1. Pilih Metode Pembayaran</h3><div id="paymentOptions"></div>
+<h3 style="margin-top:20px">2. Data Pembeli & Bukti</h3><div class="field"><label>Nama pembeli</label><input id="buyerName" placeholder="Nama kamu"></div><div class="field"><label>Nomor WhatsApp pembeli</label><input id="buyerPhone" placeholder="08xxxxxxxxxx"></div><div class="field"><label>Upload bukti pembayaran (JPG/PNG)</label><input type="file" id="proofFile" accept="image/png,image/jpeg"></div><p class="muted">File tidak bisa otomatis dilampirkan oleh WhatsApp. Setelah chat terbuka, lampirkan foto bukti secara manual. Admin perlu memeriksa pembayaran sebelum menyerahkan akun.</p><button class="btn" style="width:100%;margin-top:14px" onclick="sendProof()">Kirim Bukti & Konfirmasi via WhatsApp</button><p id="checkoutStatus" class="muted"></p></div></div>
+<script>
+const DEFAULT_WA="6288102380952", PIN="2468", KEY="krai_arct_catalog", SETKEY="krai_arct_settings";
+const demo=[
+{id:"GI-119",game:"Genshin Impact",name:"Starter Lauma, Citlali",price:80000,status:"available",server:"Asia",level:"AR 10+",feature:"Lauma, Citlali",extra:"Starter account",desc:"Akun starter Genshin Impact. Detail akun dapat diedit melalui panel admin.",image:"assets/genshin-art.jpg"},
+{id:"ML-021",game:"Mobile Legends",name:"Akun MLBB Koleksi Skin",price:120000,status:"available",server:"Original",level:"Mythic",feature:"Koleksi skin",extra:"Detail akun dapat diubah",desc:"Akun Mobile Legends dengan detail sesuai keterangan penjual.",image:"assets/ml-art.jpg"},
+{id:"GI-120",game:"Genshin Impact",name:"Akun Genshin Impact #120",price:150000,status:"sold",server:"Asia",level:"AR 45",feature:"Karakter pilihan",extra:"Senjata pilihan",desc:"Contoh produk terjual. Ubah status menjadi tersedia jika stok ada.",image:"assets/genshin-art.jpg"}
+];
+let catalog=read(KEY,demo), settings=read(SETKEY,{wa:DEFAULT_WA,name:"",dana:"",ovo:"",gopay:"",bank:"",qris:"assets/qris.jpg"}), cart=[],gameFilter="Semua";
+function read(k,f){try{let v=JSON.parse(localStorage.getItem(k));return v??structuredClone(f)}catch(e){return structuredClone(f)}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(catalog))}
+function money(n){return new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(+n||0)}
+function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function setGame(g,b){gameFilter=g;document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderProducts()}
+function resetFilters(){document.getElementById("search").value="";document.getElementById("sort").value="default";document.getElementById("availableOnly").checked=false;document.getElementById("maxPrice").value="";renderProducts()}
+function renderProducts(){
+ let q=document.getElementById("search").value.toLowerCase(),only=document.getElementById("availableOnly").checked,max=+document.getElementById("maxPrice").value||Infinity;
+ let list=catalog.filter(p=>(gameFilter==="Semua"||p.game===gameFilter)&&(!only||p.status==="available")&&p.price<=max&&[p.name,p.feature,p.server,p.desc].join(" ").toLowerCase().includes(q));
+ let sort=document.getElementById("sort").value;if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);
+ let el=document.getElementById("products");el.innerHTML="";
+ if(!list.length){el.innerHTML='<div class="empty">Produk tidak ditemukan. Coba ubah filter pencarian.</div>';return}
+ list.forEach(p=>{let card=document.createElement("article");card.className="card";
+ let img=p.image|| (p.game==="Genshin Impact"?"assets/genshin-art.jpg":"assets/ml-art.jpg");
+ card.innerHTML=`<div class="thumb"><img src="${safe(img)}" alt="${safe(p.name)}" onerror="this.src='${p.game==="Genshin Impact"?"assets/genshin-art.jpg":"assets/ml-art.jpg"}'"><span class="pill">${safe(p.game)}</span></div><div class="cardBody"><h4>${safe(p.name)}</h4><div class="meta">${safe(p.server)} · ${safe(p.level)}<br>${safe(p.feature)}</div><div class="price">${money(p.price)}</div><div class="cardActions"><button class="btn ghost sm" onclick="showDetail('${p.id}')">Detail</button><button class="btn sm" ${p.status!=="available"?"disabled":""} onclick="addCart('${p.id}')">${p.status==="available"?"+ Keranjang":"Terjual"}</button></div></div>`;
+ if(p.status==="sold"){card.querySelector(".thumb").insertAdjacentHTML("beforeend",'<span class="pill" style="left:auto;right:10px;background:#9b3048">TERJUAL</span>')}
+ el.append(card);
+ });}
+function showDetail(id){let p=catalog.find(x=>x.id===id);if(!p)return;
+ document.getElementById("detailContent").innerHTML=`<div class="eyebrow">${safe(p.game)}</div><div class="detailGrid"><img src="${safe(p.image)}" onerror="this.src='${p.game==="Genshin Impact"?"assets/genshin-art.jpg":"assets/ml-art.jpg"}'"><div><h2 class="sectionTitle">${safe(p.name)}</h2><p>${safe(p.desc)}</p><p><b>Server:</b> ${safe(p.server)}<br><b>AR / Rank:</b> ${safe(p.level)}<br><b>Karakter / Skin:</b> ${safe(p.feature)}<br><b>Senjata / Detail:</b> ${safe(p.extra)}</p><h2 style="color:var(--cyan);margin:15px 0">${money(p.price)}</h2><button class="btn" ${p.status!=="available"?"disabled":""} onclick="addCart('${p.id}');closeModal('detailModal')">${p.status==="available"?"Tambah ke Keranjang":"Sudah Terjual"}</button></div></div>`;
+ document.getElementById("detailModal").classList.add("show")}
+function addCart(id){if(!cart.includes(id))cart.push(id);updateCart()}
+function updateCart(){document.getElementById("cartCount").textContent=cart.length;let sum=cart.map(id=>catalog.find(p=>p.id===id)).filter(Boolean);document.getElementById("cartSummary").textContent=sum.length?sum.map(p=>p.name).join(", "):"Belum ada produk dipilih"}
+function toggleCart(){if(!cart.length){alert("Keranjang masih kosong.");return}openCheckout()}
+function openCheckout(){if(!cart.length){alert("Pilih produk terlebih dahulu.");return}
+ let items=cart.map(id=>catalog.find(p=>p.id===id)).filter(p=>p&&p.status==="available");cart=items.map(p=>p.id);updateCart();if(!items.length){alert("Produk di keranjang sudah tidak tersedia.");return}
+ document.getElementById("checkoutItems").innerHTML=items.map(p=>`<div style="display:flex;justify-content:space-between;gap:10px;margin:8px 0"><span>${safe(p.name)}</span><b>${money(p.price)}</b></div>`).join("");
+ document.getElementById("checkoutTotal").textContent="Total: "+money(items.reduce((s,p)=>s+p.price,0));
+ let methods=[["QRIS",settings.qris],["DANA",settings.dana],["OVO",settings.ovo],["GoPay",settings.gopay],["Transfer Bank",settings.bank]];
+ document.getElementById("paymentOptions").innerHTML=methods.map(([name,val],i)=>`<div class="paymentOption ${i===0?"open":""}"><button onclick="this.parentElement.classList.toggle('open')">${name}　⌄</button><div class="paymentBody">${name==="QRIS"?`<img class="qris" src="${safe(val||"assets/qris.jpg")}" onerror="this.style.display='none'">Scan QRIS setelah admin mengonfirmasi nominal.`:(val?`Tujuan pembayaran: <b>${safe(val)}</b><br>`:"Detail tujuan pembayaran akan diberikan admin melalui WhatsApp.")}<br>Nama penerima: ${safe(settings.name||"Konfirmasi ke admin")}</div></div>`).join("");
+ document.getElementById("checkoutModal").classList.add("show")}
+function closeModal(id){document.getElementById(id).classList.remove("show")}
+function sendProof(){
+ let items=cart.map(id=>catalog.find(p=>p.id===id)).filter(Boolean),name=document.getElementById("buyerName").value.trim(),phone=document.getElementById("buyerPhone").value.trim(),file=document.getElementById("proofFile").files[0];
+ if(!items.length||!name||!phone){document.getElementById("checkoutStatus").textContent="Isi nama dan nomor WhatsApp, serta pastikan keranjang tidak kosong.";return}
+ let method=document.querySelector(".paymentOption.open button")?.textContent.trim().replace("⌄","")||"Belum dipilih";
+ let total=items.reduce((s,p)=>s+p.price,0);
+ let msg=`Halo Admin Krai | MarketPlace, saya ingin konfirmasi pesanan.\n\n${items.map(p=>`• ${p.name} (${p.game}) — ${money(p.price)}`).join("\n")}\nTotal: ${money(total)}\nNama: ${name}\nWA pembeli: ${phone}\nMetode pembayaran: ${method}\nBukti dipilih: ${file?file.name:"Belum dilampirkan"}\n\nMohon konfirmasi pesanan. Saya akan melampirkan foto bukti pembayaran secara manual di chat ini.`;
+ window.open("https://wa.me/"+(settings.wa||DEFAULT_WA)+"?text="+encodeURIComponent(msg),"_blank");
+ document.getElementById("checkoutStatus").textContent="WhatsApp dibuka. Kirim pesan, lalu lampirkan gambar bukti secara manual.";
+}
+function unlockAdmin(){if(document.getElementById("adminPin").value!==PIN){alert("PIN salah.");return}document.getElementById("adminTools").style.display="block";renderAdminList();loadSettingsForm()}
+function saveProduct(){
+ let id=document.getElementById("editId").value,game=document.getElementById("pGame").value,name=document.getElementById("pName").value.trim(),price=Number(document.getElementById("pPrice").value);
+ if(!name||!Number.isFinite(price)||price<0){alert("Isi nama dan harga dengan benar.");return}
+ let p={id:id||game.slice(0,2).toUpperCase()+"-"+Date.now(),game,name,price,status:document.getElementById("pStatus").value,server:document.getElementById("pServer").value,level:document.getElementById("pLevel").value,feature:document.getElementById("pFeature").value,extra:document.getElementById("pExtra").value,desc:document.getElementById("pDesc").value,image:document.getElementById("pImage").value||(game==="Genshin Impact"?"assets/genshin-art.jpg":"assets/ml-art.jpg")};
+ let idx=catalog.findIndex(x=>x.id===id);if(idx>=0)catalog[idx]=p;else catalog.unshift(p);persist();clearEditor();renderProducts();renderAdminList()
+}
+function clearEditor(){document.getElementById("editId").value="";["pName","pPrice","pServer","pLevel","pFeature","pExtra","pDesc","pImage"].forEach(id=>document.getElementById(id).value="");document.getElementById("pStatus").value="available"}
+function editProduct(id){let p=catalog.find(x=>x.id===id);if(!p)return;document.getElementById("editId").value=p.id;document.getElementById("pGame").value=p.game;document.getElementById("pName").value=p.name;document.getElementById("pPrice").value=p.price;document.getElementById("pStatus").value=p.status;document.getElementById("pServer").value=p.server;document.getElementById("pLevel").value=p.level;document.getElementById("pFeature").value=p.feature;document.getElementById("pExtra").value=p.extra;document.getElementById("pDesc").value=p.desc;document.getElementById("pImage").value=p.image;window.scrollTo({top:document.getElementById("admin").offsetTop,behavior:"smooth"})}
+function deleteProduct(id){if(!confirm("Hapus produk ini?"))return;catalog=catalog.filter(p=>p.id!==id);cart=cart.filter(x=>x!==id);persist();renderProducts();renderAdminList();updateCart()}
+function renderAdminList(){let el=document.getElementById("adminList");el.innerHTML="";catalog.forEach(p=>{let row=document.createElement("div");row.className="adminRow";row.innerHTML=`<div><b>${safe(p.name)}</b><small>${safe(p.game)} · ${money(p.price)} · ${p.status==="available"?"Tersedia":"Terjual"}</small></div><div class="rightActions"><button class="btn ghost sm" onclick="editProduct('${p.id}')">Edit</button><button class="btn red sm" onclick="deleteProduct('${p.id}')">Hapus</button></div>`;el.append(row)})}
+function restoreDemo(){if(!confirm("Pulihkan katalog contoh?"))return;catalog=structuredClone(demo);persist();renderProducts();renderAdminList()}
+function loadSettingsForm(){for(let [id,k] of [["settingWa","wa"],["settingName","name"],["settingDana","dana"],["settingOvo","ovo"],["settingGopay","gopay"],["settingBank","bank"],["settingQris","qris"]])document.getElementById(id).value=settings[k]||""}
+function saveSettings(){settings={wa:document.getElementById("settingWa").value.trim()||DEFAULT_WA,name:document.getElementById("settingName").value.trim(),dana:document.getElementById("settingDana").value.trim(),ovo:document.getElementById("settingOvo").value.trim(),gopay:document.getElementById("settingGopay").value.trim(),bank:document.getElementById("settingBank").value.trim(),qris:document.getElementById("settingQris").value.trim()||"assets/qris.jpg"};localStorage.setItem(SETKEY,JSON.stringify(settings));alert("Pengaturan tersimpan di browser ini.")}
+renderProducts();updateCart();
+</script></body></html>
